@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "3a7d80a996b0041f",
-    "date": "2026-08-30"
+    "hash": "caf399aa3336f0ef",
+    "date": "2026-12-29"
   },
   "/about": {
     "hash": "ef4d3fb508dfd35e",
@@ -12,8 +12,8 @@
     "date": "2026-11-20"
   },
   "/journal": {
-    "hash": "a7b4bfcbcc72a2bb",
-    "date": "2026-11-26"
+    "hash": "03c2dc5a64f73e17",
+    "date": "2026-12-29"
   },
   "/journal/althingi": {
     "hash": "5dcf558e05d99d80",
@@ -28,8 +28,8 @@
     "date": "2026-11-26"
   },
   "/journal/cellist": {
-    "hash": "64e0dcfb28067878",
-    "date": "2026-11-26"
+    "hash": "372118892937025f",
+    "date": "2026-12-29"
   },
   "/journal/christian-ix": {
     "hash": "3b13b0a19635371e",
@@ -92,8 +92,8 @@
     "date": "2026-11-19"
   },
   "/journal/jon-vidalin": {
-    "hash": "0375ab393a5d401b",
-    "date": "2026-11-26"
+    "hash": "f5b5b144a034eabd",
+    "date": "2026-12-29"
   },
   "/journal/leif-eriksson": {
     "hash": "f22e390269aa9b76",
@@ -104,8 +104,8 @@
     "date": "2026-11-26"
   },
   "/journal/olafur-thors": {
-    "hash": "24e09de89b01ced9",
-    "date": "2026-11-26"
+    "hash": "26050355f5980372",
+    "date": "2026-12-29"
   },
   "/journal/ondvegissulur": {
     "hash": "2457e48b553fb8c7",
@@ -120,8 +120,8 @@
     "date": "2026-11-26"
   },
   "/journal/settlement-pillars": {
-    "hash": "340b54a16a8bd099",
-    "date": "2026-11-26"
+    "hash": "04693c07385a3d0c",
+    "date": "2026-12-29"
   },
   "/journal/shore-piece": {
     "hash": "1e987c2cde79aaf6",
@@ -136,8 +136,8 @@
     "date": "2026-11-19"
   },
   "/journal/unknown-bureaucrat": {
-    "hash": "8700ebfecb368918",
-    "date": "2026-11-26"
+    "hash": "df993e7962eb8c14",
+    "date": "2026-12-29"
   },
   "/journal/ur-alogum": {
     "hash": "daa6fa8f97b61037",
@@ -152,15 +152,15 @@
     "date": "2026-11-26"
   },
   "/journal/wind-harp": {
-    "hash": "9dade615db4e46ff",
-    "date": "2026-11-20"
+    "hash": "8a0df0786051fae7",
+    "date": "2026-12-29"
   },
   "/privacy": {
     "hash": "5aa5568ce880a0f2",
     "date": "2026-07-04"
   },
   "/statues": {
-    "hash": "4e41960e8ad9cea8",
+    "hash": "6d4bd98076020237",
     "date": "2026-12-29"
   },
   "/terms": {
