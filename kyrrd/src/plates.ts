@@ -383,7 +383,7 @@ export const PLATES: Plate[] = [
   {
     id: '28', no: '30', series: 'Series VII', title: 'Jón Vídalín',
     place: 'Reykjavík, Iceland', coords: '64.15°N 21.94°W', date: 'July 2026',
-    description: 'In the ruff of his office beside Dómkirkjan, Jón Vídalín, the bishop whose book of sermons was read aloud in Icelandic homes for two centuries.',
+    description: 'In the ruff of his office beside Dómkirkjan, Jón Vídalín, the bishop whose book of sermons was read aloud in Icelandic homes for a century and a half.',
     gradient: 'linear-gradient(180deg,#eef1f0,#ccd5d1 50%,#93a49d 80%,#4e5f58)',
     image: '/photos/Jon-Vidalin.jpeg',
     slug: 'jon-vidalin',
