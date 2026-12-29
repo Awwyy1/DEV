@@ -226,7 +226,7 @@ export const PLATES: Plate[] = [
   {
     id: '10', no: '16', series: 'Series IV', title: 'Unknown Bureaucrat',
     place: 'Reykjavík, Iceland', coords: '64.15°N 21.94°W', date: 'June 2026',
-    description: 'Sharp from the waist down and a raw block of basalt above, the Unknown Bureaucrat, a monument to the official no one remembers.',
+    description: 'Sharp bronze from the chest down and a raw block of basalt above, the Unknown Bureaucrat, a monument to the official no one remembers.',
     gradient: 'linear-gradient(180deg,#ffffff,#e6edf0 50%,#bcccd2 80%,#8ea0a7)',
     image: '/photos/Unknown-Bureaucrat.jpeg',
     slug: 'unknown-bureaucrat',
@@ -430,7 +430,7 @@ export const PLATES: Plate[] = [
   {
     id: '36', no: '34', series: 'Series VII', title: 'The Settlement Pillars',
     place: 'Reykjavík, Iceland', coords: '64.15°N 21.94°W', date: 'July 2026',
-    description: 'Two basalt pillars on Ingólfstorg, a steel pipe breathing steam beside them, marking where Ingólfur’s high seat pillars are said to have washed ashore and Reykjavík began.',
+    description: 'Two basalt pillars on Ingólfstorg with steam rising beside them, recalling the high seat pillars that brought Ingólfur to Reykjavík and the smoke that gave the city its name.',
     gradient: 'linear-gradient(180deg,#eceef0,#c2c6cc 48%,#7c8088 80%,#3a3c42)',
     image: '/photos/Settlement-Pillars.jpeg',
     slug: 'settlement-pillars',
@@ -442,7 +442,7 @@ export const PLATES: Plate[] = [
   {
     id: '37', no: '35', series: 'Series VII', title: 'Ólafur Thors',
     place: 'Reykjavík, Iceland', coords: '64.14°N 21.94°W', date: 'July 2026',
-    description: 'By Tjarnargata stands Ólafur Thors, cast by Sigurjón Ólafsson: the shipping tycoon’s son who became Iceland’s prime minister six times.',
+    description: 'By Tjarnargata stands Ólafur Thors, cast by Sigurjón Ólafsson: the son of Thor Jensen, who became Iceland’s prime minister five times.',
     gradient: 'linear-gradient(180deg,#eef2ec,#c6d2c0 50%,#8a9a84 80%,#48533f)',
     image: '/photos/Olafur-Thors.jpeg',
     slug: 'olafur-thors',
