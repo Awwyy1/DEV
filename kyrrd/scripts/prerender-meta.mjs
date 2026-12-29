@@ -438,19 +438,51 @@ function journalBody(route) {
     </div>`;
 }
 
-/** Article schema for a field note; a person stands behind every one of them. */
+// The day each page's text last changed, written by gen-sitemap in prebuild;
+// the sitemap's lastmod and the Article's dateModified read the same record.
+const LASTMOD = JSON.parse(readFileSync(resolve(root, 'scripts/lastmod.json'), 'utf8'));
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** 'July 2026' as ISO 8601, '2026-07'; a note's date names a month, not a day. */
+const isoMonth = (date) => {
+  const [m, y] = String(date).split(' ');
+  const i = MONTHS.indexOf(m);
+  return i >= 0 && /^\d{4}$/.test(y) ? `${y}-${String(i + 1).padStart(2, '0')}` : undefined;
+};
+
+/**
+ * Article schema for a field note; a person stands behind every one of them.
+ * This, with the breadcrumb below, is the only copy: the pages no longer add
+ * their own at runtime, which used to leave two Articles with two authors.
+ */
 const articleLd = (post, url, img) => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: post.title,
   description: post.excerpt,
   image: img,
-  datePublished: post.date,
-  dateModified: post.date,
+  datePublished: isoMonth(post.date),
+  dateModified: LASTMOD[`/journal/${post.slug}`]?.date ?? isoMonth(post.date),
   author: { '@type': 'Person', name: 'the person behind kyrrð', url: `${SITE}/about` },
-  publisher: { '@type': 'Organization', name: 'kyrrð', url: SITE },
+  publisher: {
+    '@type': 'Organization',
+    name: 'kyrrð',
+    url: SITE,
+    logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` },
+  },
   mainEntityOfPage: url,
   inLanguage: 'en',
+});
+
+/** Home, then the section, then the page itself, as the visible crumbs read. */
+const breadcrumbLd = (section, sectionPath, name, url) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'kyrrð', item: `${SITE}/` },
+    { '@type': 'ListItem', position: 2, name: section, item: `${SITE}${sectionPath}` },
+    { '@type': 'ListItem', position: 3, name, item: url },
+  ],
 });
 
 /**
@@ -570,9 +602,9 @@ function render(route) {
 
   // Structured data as a second block; the site-wide graph in index.html stays.
   const lds = route.post
-    ? [articleLd(route.post, url, img)]
+    ? [articleLd(route.post, url, img), breadcrumbLd('Journal', '/journal', route.post.title, url)]
     : route.plate
-      ? [plateLd(route.plate, url, img)]
+      ? [plateLd(route.plate, url, img), breadcrumbLd('Archive', '/archive', route.plate.title, url)]
       : route.path === '/walk'
         ? [walkLd(url, img), walkFaqLd()]
         : route.path === '/statues'

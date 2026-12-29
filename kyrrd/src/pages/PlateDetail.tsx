@@ -5,7 +5,7 @@ import PlateCard from '../components/PlateCard';
 import MapLink from '../components/MapLink';
 import PinIcon from '../components/PinIcon';
 import { WALK } from '../walk';
-import { useSeo, useJsonLd } from '../seo';
+import { useSeo } from '../seo';
 
 const SITE = 'https://kyrrd.pics';
 
@@ -26,15 +26,6 @@ export default function PlateDetail() {
   useSeo(`${noteForSeo?.seoTitle ?? plate.title} — kyrrð`, plate.description, {
     image: plate.image,
     canonical: noteForSeo ? `${SITE}/journal/${noteForSeo.slug}` : undefined,
-  });
-  useJsonLd({
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'kyrrð', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: 'Archive', item: `${SITE}/archive` },
-      { '@type': 'ListItem', position: 3, name: plate.title },
-    ],
   });
 
   const key = plate.slug ?? plate.id;

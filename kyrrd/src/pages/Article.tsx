@@ -10,11 +10,9 @@ import { SocialFollow } from '../components/Social';
 import { walkNeighbours, WALK_META } from '../walk';
 import { isStatue } from '../statues';
 import { PLATES } from '../plates';
+import { useSeo } from '../seo';
 
 const STATUE_COUNT = PLATES.filter((p) => isStatue(p) && p.image).length;
-import { useSeo, useJsonLd } from '../seo';
-
-const SITE = 'https://kyrrd.pics';
 
 /** Thin glacier bar across the very top that fills as the article is read.
  *  Driven by rAF + a GPU transform (no re-renders, no layout) so it glides. */
@@ -53,35 +51,6 @@ export default function Article() {
     image: post?.image,
     type: 'article',
   });
-  useJsonLd(
-    post
-      ? [
-          {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: post.title,
-            description: post.excerpt,
-            image: post.image ? `${SITE}${post.image}` : undefined,
-            author: { '@type': 'Organization', name: 'kyrrð' },
-            publisher: {
-              '@type': 'Organization',
-              name: 'kyrrð',
-              logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` },
-            },
-            mainEntityOfPage: `${SITE}/journal/${post.slug}`,
-          },
-          {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'kyrrð', item: `${SITE}/` },
-              { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE}/journal` },
-              { '@type': 'ListItem', position: 3, name: post.title },
-            ],
-          },
-        ]
-      : null,
-  );
 
   if (!post) {
     return (
