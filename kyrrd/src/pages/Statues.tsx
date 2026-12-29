@@ -140,7 +140,7 @@ export default function Statues() {
                       <h2>{a.name}</h2>
                       <p>{meta}</p>
                       {a.chapter && (
-                        <Link className="st-area-walk" to={`/walk#${a.chapter.id}`}>
+                        <Link className="st-area-walk" to="/walk" state={{ at: a.chapter.id }}>
                           This chapter on the walk →
                         </Link>
                       )}
